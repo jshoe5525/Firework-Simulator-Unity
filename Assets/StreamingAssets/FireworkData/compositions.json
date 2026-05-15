@@ -1,0 +1,26 @@
+{
+  "$comment": "Chemical property definitions for burst charge compositions. energy_density is normalized relative to Black Powder (1.0 baseline) and acts as a direct multiplier in the BaseForce formula. burn_rate_mps is the deflagration propagation speed in meters per second. expansion_rate is a normalized 0.0-1.0 coefficient the engine applies to burst_expansion_time_ms — higher values produce a faster, sharper pressure release.",
+  "compositions": {
+    "black_powder": {
+      "label": "Black Powder",
+      "energy_density": 1.0,
+      "burn_rate_mps": 400,
+      "expansion_rate": 0.60,
+      "description": "Standard deflagrating lift and break charge. Moderate, consistent energy release with a dense smoke cloud. The calibrated baseline — energy_density 1.0 means no correction applied to BaseForce. Suitable for Tier 2 medium calibers (2\"–4\") across all standard break types."
+    },
+    "h3": {
+      "label": "H3",
+      "energy_density": 1.35,
+      "burn_rate_mps": 580,
+      "expansion_rate": 0.82,
+      "description": "Hexamine-based fast-burning composition. Produces a sharper pressure spike and higher peak impulse than Black Powder. The 1.35 energy_density multiplier compensates for the low charge volume in Tier 1 small calibers (0.5\"–1.5\") where mass alone cannot generate sufficient burst energy. Also used selectively in mid-range calibers requiring a snappier break."
+    },
+    "flash_booster": {
+      "label": "Flash Booster",
+      "energy_density": 1.80,
+      "burn_rate_mps": 920,
+      "expansion_rate": 1.0,
+      "description": "High-brisance aluminum-oxidizer mixture delivering maximum instantaneous force. The 1.80 energy_density produces the largest BaseForce output of any composition and is the primary driver for Tier 3 large calibers (4.5\"–6\") and high-payload titanium or salute shells. Requires a high containment_factor (minimum 6 recommended) to prevent simulated shell failure before full pressure builds."
+    }
+  }
+}

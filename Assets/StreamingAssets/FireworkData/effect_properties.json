@@ -1,0 +1,80 @@
+{
+  "$comment": "Physical behavior definitions for star effect_type values declared in star_layers. The engine reads this file when it instantiates a star particle. Lookup: star_layers.effect_type → this file. Each entry defines the physics governing that star's behavior over its lifetime. category tells the engine which simulation subsystem owns the effect — 'micro_detonation' runs the fragmenter, 'pulsed_emission' runs the light oscillator, 'continuous_emission' runs the particle spawner, 'delayed_ignition' runs the fuse delay and terminal velocity solver. All time values are in milliseconds. All velocity values are in meters per second. All force values are in Newtons. Parameters are intended to be read directly into engine structs — no string parsing required beyond the top-level key lookup.",
+
+  "effects": {
+
+    "crackle": {
+      "category": "micro_detonation",
+      "description": "Produces rapid sequential micro-detonations along the star's flight path. At every burst_interval_ms the engine detonates the star surface, spawning fragment_count_per_burst sub-particles at fragment_velocity_mps radially outward. Each fragment lives for fragment_lifespan_ms then fades. The audible report is driven by micro_burst_force_newtons — the engine's audio system should scale crack loudness linearly against this value. Detonations continue for the full burn_duration_seconds of the parent star.",
+      "parameters": {
+        "burst_interval_ms": 55,
+        "micro_burst_force_newtons": 1.1,
+        "fragment_count_per_burst": 8,
+        "fragment_velocity_mps": 3.5,
+        "fragment_lifespan_ms": 120
+      }
+    },
+
+    "strobe": {
+      "category": "pulsed_emission",
+      "description": "The star's emissive output oscillates between peak and off states at flash_frequency_hz. Each on-cycle lasts flash_duration_ms; the remainder of the cycle period is the off state. The engine multiplies the star's base luminosity_candela by peak_luminosity_multiplier during on-cycles and by off_luminosity_multiplier during off-cycles. A value of 0.0 for off_luminosity_multiplier means the star is optically invisible between flashes — only the physical mass continues its ballistic trajectory. flash_frequency_hz is temperature-sensitive: the engine should reduce it by 8% for every 10°C below 15°C ambient to simulate composition cooling.",
+      "parameters": {
+        "flash_frequency_hz": 6.0,
+        "flash_duration_ms": 40,
+        "peak_luminosity_multiplier": 4.2,
+        "off_luminosity_multiplier": 0.0
+      }
+    },
+
+    "glitter": {
+      "category": "continuous_emission",
+      "description": "The star sheds a continuous stream of bright spark sub-particles throughout its burn lifetime. At spawn_rate_hz the engine creates one glitter particle with initial_velocity_mps directed randomly within a cone behind the star's current velocity vector. Each particle's luminosity decays to zero over particle_lifespan_ms following a half-life decay curve governed by luminosity_half_life_ms — at that timestamp the particle is at 50% luminosity; at 2x that timestamp it reaches 25%, and so on. This produces the characteristic hot-then-fading sparkle appearance without a hard cutoff.",
+      "parameters": {
+        "spawn_rate_hz": 48,
+        "particle_lifespan_ms": 165,
+        "initial_velocity_mps": 1.8,
+        "luminosity_half_life_ms": 55
+      }
+    },
+
+    "time_rain": {
+      "category": "delayed_ignition",
+      "description": "Stars are ejected from the shell as inert (non-burning) projectiles and fall silently under gravity for ignition_delay_ms before the chemical fuse activates. During the inert phase the engine applies no light emission and the star falls at terminal_velocity_mps. Once ignited, burn_onset_duration_ms governs the ramp from zero to full luminosity to simulate the chemical fuse catching. The engine should sample spread_radius_meters at the ignition altitude to confirm stars are still within the display envelope before activating — stars that have drifted outside this radius during descent should be marked as duds. This effect is used for low-altitude cascading rain and delayed color revelation.",
+      "parameters": {
+        "ignition_delay_ms": 1200,
+        "burn_onset_duration_ms": 100,
+        "terminal_velocity_mps": 8.5,
+        "spread_radius_meters": 12.0
+      }
+    },
+
+    "solid": {
+      "category": "continuous_emission",
+      "description": "Steady-state deflagration throughout the star's full burn lifetime. The engine runs the particle spawner at a fixed emission rate derived from the chemistry's burn_rate_mps and the star's current surface area. luminosity_variance_percent introduces stochastic variation around the mean luminosity_candela each tick, simulating minor surface irregularities in the pressed star without producing a visible flicker. flicker_frequency_hz is the upper bound on the variance sampling rate — the engine should low-pass filter luminosity samples above this frequency to prevent sub-frame strobing artifacts. At flicker_frequency_hz values below 24 a low-frequency pulse becomes perceptible; above 24 the variance reads as thermal shimmer. This is the baseline effect type — all other effects are defined relative to their deviation from solid behaviour.",
+      "parameters": {
+        "luminosity_variance_percent": 8,
+        "flicker_frequency_hz": 22
+      }
+    },
+
+    "ghost": {
+      "category": "delayed_ignition",
+      "description": "Stars travel dark (zero light emission) immediately after ejection, then softly ramp up to a subdued burn. During the ignition_delay_ms window the engine applies full ballistics (drag, gravity) but zero luminosity — the star is physically present but optically invisible. At the end of the delay the engine linearly ramps luminosity from zero to (base_luminosity_candela × peak_luminosity_multiplier) over burn_onset_duration_ms, simulating a slow chemical catch. peak_luminosity_multiplier is intentionally less than 1.0 for classic ghost stars; values above 1.0 produce a reveal flare effect. Ghost stars carry their full mass through the dark phase, so terminal_velocity_mps still applies to ballistic arc calculations during ignition_delay_ms.",
+      "parameters": {
+        "ignition_delay_ms": 800,
+        "burn_onset_duration_ms": 350,
+        "peak_luminosity_multiplier": 0.55,
+        "terminal_velocity_mps": 9.0
+      }
+    },
+
+    "color-changing": {
+      "category": "continuous_emission",
+      "description": "The star interpolates through the parent layer's color_sequence array over its full burn_duration_seconds. The engine maps each keyframe color to an equal time slice of the burn lifetime: with N colors each slice is burn_duration / N seconds. transition_blend_overlap_ms is the cross-fade window centered on each keyframe boundary — during this window the engine linearly blends from the outgoing to the incoming color, preventing a hard cut. If transition_blend_overlap_ms exceeds the slice duration, the engine clamps it to half the slice duration. The engine's blackbody temperature model should still use the chemistry's color_signature for HDR bloom intensity calculations even though the rendered hue is driven by color_sequence.",
+      "parameters": {
+        "transition_blend_overlap_ms": 250
+      }
+    }
+
+  }
+}

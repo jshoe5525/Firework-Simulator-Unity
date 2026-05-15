@@ -1,0 +1,366 @@
+{
+  "$comment": "Archetype library for the Procedural Shell Factory. Each template defines a canonical break type with default physics parameters. Templates do NOT contain specific colors, caliber-specific masses, or burst_expansion_time_ms — those are injected at assembly time by the factory from variation_registry.json (CaliberScales) and compositions.json (expansion_rate). The factory performs a deep merge of template.defaults onto the caller's variation_config, with variation_config values taking precedence. The 'constraints' block is enforced by the factory validator before returning a resolved shell.",
+
+  "templates": [
+
+    {
+      "template_id": "template_peony_standard",
+      "description": "Symmetric full-sphere burst. The canonical display shell — stars eject with uniform radial force in all directions producing a clean round bloom. Default workhorse across all caliber tiers.",
+      "break_type_ref": "peony_standard",
+      "defaults": {
+        "caliber_inches": 3.0,
+        "color_set_ref": "white_standard",
+        "effect_type": "solid",
+        "burn_duration_seconds": 4.0,
+        "packing_density": 0.72,
+        "lift_charge_ref": "small_caliber_mortar",
+        "modifier_refs": [],
+        "burst_charge": {
+          "composition_ref": "black_powder",
+          "mass_ratio": 0.30,
+          "containment_factor": 5
+        }
+      },
+      "constraints": {
+        "valid_calibers": [1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0, 8.0, 10.0, 12.0],
+        "min_burn_duration_seconds": 1.5,
+        "max_burn_duration_seconds": 12.0,
+        "lift_charge_caliber_threshold": 3.5,
+        "lift_charge_small": "small_caliber_mortar",
+        "lift_charge_large": "heavy_professional_mortar"
+      }
+    },
+
+    {
+      "template_id": "template_chrysanthemum_standard",
+      "description": "Sphere with long luminous trails behind each star. The rearward velocity component per ejection ray is handled by the spherical_trailing distribution model. Longer burn_duration accentuates the halo; shorter produces a tight chrysanthemum.",
+      "break_type_ref": "chrysanthemum_standard",
+      "defaults": {
+        "caliber_inches": 3.0,
+        "color_set_ref": "gold_standard",
+        "effect_type": "solid",
+        "burn_duration_seconds": 5.5,
+        "packing_density": 0.68,
+        "lift_charge_ref": "small_caliber_mortar",
+        "modifier_refs": [],
+        "burst_charge": {
+          "composition_ref": "black_powder",
+          "mass_ratio": 0.28,
+          "containment_factor": 4
+        }
+      },
+      "constraints": {
+        "valid_calibers": [1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0, 8.0, 10.0, 12.0],
+        "min_burn_duration_seconds": 3.0,
+        "max_burn_duration_seconds": 12.0,
+        "lift_charge_caliber_threshold": 3.5,
+        "lift_charge_small": "small_caliber_mortar",
+        "lift_charge_large": "heavy_professional_mortar"
+      }
+    },
+
+    {
+      "template_id": "template_willow_standard",
+      "description": "Gravity-dominant trailing cascade. Stars eject with low horizontal velocity and arc steeply downward into long drooping tails. Requires a minimum 2.0\" caliber for visible tail geometry; the heavy_drift physics profile drives the characteristic weeping silhouette.",
+      "break_type_ref": "willow_standard",
+      "defaults": {
+        "caliber_inches": 4.0,
+        "color_set_ref": "gold_standard",
+        "effect_type": "solid",
+        "burn_duration_seconds": 7.0,
+        "packing_density": 0.52,
+        "lift_charge_ref": "heavy_professional_mortar",
+        "modifier_refs": [],
+        "burst_charge": {
+          "composition_ref": "black_powder",
+          "mass_ratio": 0.28,
+          "containment_factor": 5
+        }
+      },
+      "constraints": {
+        "valid_calibers": [2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0, 8.0, 10.0, 12.0],
+        "min_burn_duration_seconds": 4.0,
+        "max_burn_duration_seconds": 14.0,
+        "lift_charge_caliber_threshold": 2.5,
+        "lift_charge_small": "small_caliber_mortar",
+        "lift_charge_large": "heavy_professional_mortar"
+      }
+    },
+
+    {
+      "template_id": "template_ring_standard",
+      "description": "Stars confined to a single equatorial plane by the toroidal_planar distribution model. Produces a visible geometric circle at burst. Tighter packing_density is appropriate here since stars are constrained to a thin disc rather than distributed volumetrically.",
+      "break_type_ref": "ring_standard",
+      "defaults": {
+        "caliber_inches": 3.0,
+        "color_set_ref": "silver_standard",
+        "effect_type": "solid",
+        "burn_duration_seconds": 3.0,
+        "packing_density": 0.82,
+        "lift_charge_ref": "small_caliber_mortar",
+        "modifier_refs": [],
+        "burst_charge": {
+          "composition_ref": "black_powder",
+          "mass_ratio": 0.35,
+          "containment_factor": 5
+        }
+      },
+      "constraints": {
+        "valid_calibers": [2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0, 8.0, 10.0, 12.0],
+        "min_burn_duration_seconds": 1.5,
+        "max_burn_duration_seconds": 8.0,
+        "lift_charge_caliber_threshold": 3.5,
+        "lift_charge_small": "small_caliber_mortar",
+        "lift_charge_large": "heavy_professional_mortar"
+      }
+    },
+
+    {
+      "template_id": "template_salute_standard",
+      "description": "Maximum instantaneous ejection force via the sharp_snap physics profile. Optimized for report and percussive effect. H3 composition is the default to compensate for the small charge volume required to generate a sharp pressure spike. Caliber range capped at 4.5\" — above that, the sharp_snap profile produces physically implausible over-pressurization.",
+      "break_type_ref": "salute_standard",
+      "defaults": {
+        "caliber_inches": 2.0,
+        "color_set_ref": "white_standard",
+        "effect_type": "crackle",
+        "burn_duration_seconds": 4.0,
+        "packing_density": 0.90,
+        "lift_charge_ref": "small_caliber_mortar",
+        "modifier_refs": [],
+        "burst_charge": {
+          "composition_ref": "h3",
+          "mass_ratio": 0.55,
+          "containment_factor": 6
+        }
+      },
+      "constraints": {
+        "valid_calibers": [1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5],
+        "min_burn_duration_seconds": 1.0,
+        "max_burn_duration_seconds": 8.0,
+        "lift_charge_caliber_threshold": 3.5,
+        "lift_charge_small": "small_caliber_mortar",
+        "lift_charge_large": "heavy_professional_mortar"
+      }
+    },
+
+    {
+      "template_id": "template_comet_standard",
+      "description": "Single-projectile axial break via the axial_single distribution model and comet_ascent physics profile. Fires one large star upward on a near-ballistic arc. Low packing_density reflects the loose single-star payload. Caliber range capped at 4.0\" — larger calibers with a single star produce implausibly large individual star masses.",
+      "break_type_ref": "comet_standard",
+      "defaults": {
+        "caliber_inches": 2.5,
+        "color_set_ref": "silver_standard",
+        "effect_type": "solid",
+        "burn_duration_seconds": 5.0,
+        "packing_density": 0.45,
+        "lift_charge_ref": "small_caliber_mortar",
+        "modifier_refs": ["fish"],
+        "burst_charge": {
+          "composition_ref": "h3",
+          "mass_ratio": 0.42,
+          "containment_factor": 5
+        }
+      },
+      "constraints": {
+        "valid_calibers": [1.5, 2.0, 2.5, 3.0, 3.5, 4.0],
+        "min_burn_duration_seconds": 2.0,
+        "max_burn_duration_seconds": 9.0,
+        "lift_charge_caliber_threshold": 3.5,
+        "lift_charge_small": "small_caliber_mortar",
+        "lift_charge_large": "heavy_professional_mortar"
+      }
+    },
+
+    {
+      "template_id": "template_palm_with_pistil",
+      "description": "Branching radial palm break with a default gold pistil internal_component. The pistil fires simultaneously (burst_delay_ms: 0) as a tight peony_standard insert, producing a bright central core before the outer palm expands. The internal_component can be overridden in the variation_config to change the pistil chemistry or break type.",
+      "break_type_ref": "palm_standard",
+      "defaults": {
+        "caliber_inches": 4.0,
+        "color_set_ref": "purple_standard",
+        "effect_type": "solid",
+        "burn_duration_seconds": 6.0,
+        "packing_density": 0.60,
+        "lift_charge_ref": "heavy_professional_mortar",
+        "modifier_refs": [],
+        "burst_charge": {
+          "composition_ref": "flash_booster",
+          "mass_ratio": 0.22,
+          "containment_factor": 7
+        },
+        "internal_components": [
+          {
+            "component_id": "pistil",
+            "burst_delay_ms": 0,
+            "break_type_ref": "peony_standard",
+            "star_layers": [
+              { "color_sequence": ["#FFD700"], "ratio": 100, "effect_type": "solid" }
+            ],
+            "burn_duration_seconds": 1.5,
+            "payload_parameters": {
+              "individual_star_weight_grams": 5.0,
+              "total_payload_weight_grams": 150,
+              "packing_density": 0.92
+            },
+            "burst_charge": {
+              "composition_ref": "h3",
+              "mass_ratio": 0.65,
+              "containment_factor": 3,
+              "burst_expansion_time_ms": 80
+            }
+          }
+        ]
+      },
+      "constraints": {
+        "valid_calibers": [3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0, 8.0, 10.0, 12.0],
+        "min_burn_duration_seconds": 3.0,
+        "max_burn_duration_seconds": 12.0,
+        "lift_charge_caliber_threshold": 3.5,
+        "lift_charge_small": "small_caliber_mortar",
+        "lift_charge_large": "heavy_professional_mortar"
+      }
+    },
+
+    {
+      "template_id": "template_mine_standard",
+      "description": "Ground-level upward fan via the conical_upward distribution model. Always uses the ground_mine lift profile — the engine bypasses apogee detection and breaks on a short fuse at tube exit. Caliber range capped at 4.0\" since larger mines would require structural support beyond a standard mortar tube.",
+      "break_type_ref": "mine_standard",
+      "defaults": {
+        "caliber_inches": 3.0,
+        "color_set_ref": "gold_standard",
+        "effect_type": "solid",
+        "burn_duration_seconds": 2.5,
+        "packing_density": 0.88,
+        "lift_charge_ref": "ground_mine",
+        "modifier_refs": [],
+        "burst_charge": {
+          "composition_ref": "black_powder",
+          "mass_ratio": 0.38,
+          "containment_factor": 4
+        }
+      },
+      "constraints": {
+        "valid_calibers": [1.5, 2.0, 2.5, 3.0, 3.5, 4.0],
+        "min_burn_duration_seconds": 1.0,
+        "max_burn_duration_seconds": 5.0,
+        "lift_charge_caliber_threshold": 999,
+        "lift_charge_small": "ground_mine",
+        "lift_charge_large": "ground_mine"
+      }
+    },
+
+    {
+      "template_id": "template_dahlia_standard",
+      "description": "Large-petal sphere break via the spherical_uniform distribution model and heavy_burst physics profile. Stars are individually heavier than a standard peony at the same caliber (individual_star_weight_multiplier: 2.0), halving the star count. The resulting wide-spaced petals arc more sharply under gravity, producing the characteristic broad-leafed dahlia silhouette. Default 4.0\" caliber reflects that the heavy_burst profile requires a larger payload mass to produce visible petal separation at display altitude.",
+      "break_type_ref": "dahlia_standard",
+      "defaults": {
+        "caliber_inches": 4.0,
+        "color_set_ref": "gold_standard",
+        "effect_type": "solid",
+        "burn_duration_seconds": 4.5,
+        "packing_density": 0.78,
+        "individual_star_weight_multiplier": 2.0,
+        "lift_charge_ref": "heavy_professional_mortar",
+        "modifier_refs": [],
+        "burst_charge": {
+          "composition_ref": "black_powder",
+          "mass_ratio": 0.32,
+          "containment_factor": 6
+        }
+      },
+      "constraints": {
+        "valid_calibers": [3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0, 8.0, 10.0, 12.0],
+        "min_burn_duration_seconds": 2.5,
+        "max_burn_duration_seconds": 10.0,
+        "lift_charge_caliber_threshold": 3.5,
+        "lift_charge_small": "small_caliber_mortar",
+        "lift_charge_large": "heavy_professional_mortar"
+      }
+    },
+
+    {
+      "template_id": "template_brocade_standard",
+      "description": "Gravity-dominant cascade using the same cascade_gravity_dominant distribution model as willow, but with a significantly higher packing_density. The denser star field produces the characteristic overlapping layered veil of gold trails that distinguishes brocade from willow's open weeping silhouette. Defaults to gold_standard (magnalium_gold chemistry) — the charcoal-dextrin component is required for the long glowing tail; using a different color set will suppress the signature brocade trail.",
+      "break_type_ref": "brocade_standard",
+      "defaults": {
+        "caliber_inches": 4.0,
+        "color_set_ref": "gold_standard",
+        "effect_type": "solid",
+        "burn_duration_seconds": 6.5,
+        "packing_density": 0.65,
+        "lift_charge_ref": "heavy_professional_mortar",
+        "modifier_refs": [],
+        "burst_charge": {
+          "composition_ref": "black_powder",
+          "mass_ratio": 0.30,
+          "containment_factor": 5
+        }
+      },
+      "constraints": {
+        "valid_calibers": [2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0, 8.0, 10.0, 12.0],
+        "min_burn_duration_seconds": 4.0,
+        "max_burn_duration_seconds": 14.0,
+        "lift_charge_caliber_threshold": 3.5,
+        "lift_charge_small": "small_caliber_mortar",
+        "lift_charge_large": "heavy_professional_mortar"
+      }
+    },
+
+    {
+      "template_id": "template_waterfall_standard",
+      "description": "Directional cascade via the cascade_directional distribution model. All stars are ejected into a downward-facing hemisphere biased along a configurable azimuth, producing a curtain that spills from one side of the burst rather than symmetrically. Requires sufficient altitude to allow the heavy_drift physics profile to develop the visible curtain; minimum recommended caliber 3.0\".",
+      "break_type_ref": "waterfall_standard",
+      "defaults": {
+        "caliber_inches": 4.0,
+        "color_set_ref": "silver_standard",
+        "effect_type": "solid",
+        "burn_duration_seconds": 5.5,
+        "packing_density": 0.60,
+        "lift_charge_ref": "heavy_professional_mortar",
+        "modifier_refs": [],
+        "burst_charge": {
+          "composition_ref": "black_powder",
+          "mass_ratio": 0.28,
+          "containment_factor": 5
+        }
+      },
+      "constraints": {
+        "valid_calibers": [3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0, 8.0, 10.0, 12.0],
+        "min_burn_duration_seconds": 3.0,
+        "max_burn_duration_seconds": 12.0,
+        "lift_charge_caliber_threshold": 3.5,
+        "lift_charge_small": "small_caliber_mortar",
+        "lift_charge_large": "heavy_professional_mortar"
+      }
+    },
+
+    {
+      "template_id": "template_horsetail_standard",
+      "description": "Asymmetric irregular cluster break via the irregular_clustered distribution model. Cluster center vectors are randomly seeded per-burst with no enforced symmetry, producing the hanging-tail silhouette of a horsetail fern. Lower packing_density than a ring or peony because stars must have room to separate into distinct visible cluster groups before their trails overlap.",
+      "break_type_ref": "horsetail_standard",
+      "defaults": {
+        "caliber_inches": 3.0,
+        "color_set_ref": "gold_standard",
+        "effect_type": "solid",
+        "burn_duration_seconds": 4.5,
+        "packing_density": 0.58,
+        "lift_charge_ref": "small_caliber_mortar",
+        "modifier_refs": [],
+        "burst_charge": {
+          "composition_ref": "black_powder",
+          "mass_ratio": 0.30,
+          "containment_factor": 5
+        }
+      },
+      "constraints": {
+        "valid_calibers": [2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0, 8.0],
+        "min_burn_duration_seconds": 2.0,
+        "max_burn_duration_seconds": 10.0,
+        "lift_charge_caliber_threshold": 3.5,
+        "lift_charge_small": "small_caliber_mortar",
+        "lift_charge_large": "heavy_professional_mortar"
+      }
+    },
+
+  ]
+}

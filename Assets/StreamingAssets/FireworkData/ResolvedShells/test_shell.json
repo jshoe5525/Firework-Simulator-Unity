@@ -1,0 +1,64 @@
+{
+  "id": "test_shell",
+  "generated_from": {
+    "template_id": "template_peony_standard",
+    "variation_config": {
+      "caliber_inches": 3.0,
+      "color_set_ref": "red_standard",
+      "effect_type": "solid",
+      "burn_duration_seconds": 3.5
+    }
+  },
+  "name": "3.0\" Peony Standard (red_standard)",
+  "caliber_inches": 3.0,
+  "shell_casing_weight_grams": 45,
+  "break_type_ref": "peony_standard",
+  "lift_charge_ref": "small_caliber_mortar",
+  "star_layers": [
+    {
+      "color_sequence": [
+        "#CC1100"
+      ],
+      "ratio": 100,
+      "effect_type": "solid",
+      "chemistry_ref": "parlon_red",
+      "vfx_prefab_id": "vfx_star_solid_continuous_v1"
+    }
+  ],
+  "burn_duration_seconds": 3.5,
+  "payload_parameters": {
+    "individual_star_weight_grams": 6.5,
+    "total_payload_weight_grams": 91,
+    "packing_density": 0.72
+  },
+  "fuse_logic": {
+    "primary_trigger": "apogee",
+    "fallback_trigger": "timer",
+    "fuse_delay_seconds": 1.65,
+    "estimated_apogee_altitude_meters": 42.9
+  },
+  "burst_charge": {
+    "composition_ref": "black_powder",
+    "mass_ratio": 0.3,
+    "containment_factor": 5,
+    "burst_expansion_time_ms": 400
+  },
+  "_physics_metadata": {
+    "base_force_newtons": 486.0,
+    "star_count": 14,
+    "charge_mass_grams": 27.3,
+    "total_projectile_mass_grams": 163.3,
+    "burst_radius_meters": 20.574,
+    "formula": "ENGINE_CONSTANT \u00d7 caliber_inches\u00b3 \u00d7 mass_ratio \u00d7 energy_density \u00d7 containment_factor"
+  },
+  "global_environment": {
+    "air_density_kg_m3": 1.225,
+    "gravity_m_s2": 9.807,
+    "wind_velocity_mps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "humidity_impact_factor": 1.0
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$comment": "Chemical burn properties for pyrotechnic star compositions. The engine reads this file when initializing each star particle. Lookup: star_layers.chemistry_ref → this file. burn_rate_mps drives how quickly the star's diameter shrinks per simulation tick (mass loss rate). luminosity_candela is the peak light output at full burn; the engine scales it down over the star's lifetime as the burning surface area decreases. smoke_coefficient (0.0–1.0) controls the density of the smoke particle system spawned behind the star — 0.0 is smokeless, 1.0 is maximum opacity. color_signature is the characteristic emission color of this composition at peak combustion temperature; if the parent star_layer defines a color_sequence, those values override color_signature for the rendered hue, but color_signature is still used by the engine's blackbody temperature model to compute physically accurate spectral emission for HDR bloom and lens-flare intensity.",
+
+  "chemistries": {
+
+    "parlon_red": {
+      "description": "Parlon-binder strontium-salt composition producing a deep saturated red. Widely used in peony, chrysanthemum, and ring stars across all caliber tiers. Clean deflagration with moderate smoke output. The strontium emission band produces a narrow spectral peak near 606 nm.",
+      "color_signature": "#CC1100",
+      "burn_rate_mps": 0.0124,
+      "luminosity_candela": 18000,
+      "smoke_coefficient": 0.38
+    },
+
+    "titanium_salute": {
+      "description": "Titanium sponge in an oxidizer-rich matrix. Produces a near-white high-brisance flash with extreme luminosity and heavy white smoke. The fast burn_rate_mps reflects the high surface area of titanium sponge particles; the engine should clamp the star's lifetime to a very short window (typically below 300 ms) regardless of the parent shell's burn_duration_seconds. Primary use: salute cores, report stars, and high-intensity pistil charges.",
+      "color_signature": "#FFFFFF",
+      "burn_rate_mps": 0.0820,
+      "luminosity_candela": 120000,
+      "smoke_coefficient": 0.78
+    },
+
+    "strontium_blue": {
+      "description": "Strontium chloride donor composition producing a vivid spectral blue, typically formulated with a copper-halide sensitizer. Slower burn rate than parlon_red due to the dense binder system. The copper emission band at 428 nm contributes a violet fringe at peak temperature that the renderer can simulate by blending color_signature toward #4422FF during the first 15% of burn lifetime.",
+      "color_signature": "#0044CC",
+      "burn_rate_mps": 0.0098,
+      "luminosity_candela": 14000,
+      "smoke_coefficient": 0.44
+    },
+
+    "magnalium_gold": {
+      "description": "Magnalium alloy powder (50/50 Mg/Al) in a charcoal-dextrin matrix. Produces the warm gold tone characteristic of kamuro, brocade, and willow effects. The charcoal component generates the long glowing tail; the engine should extend the trailing particle system beyond normal burn_duration_seconds by a charcoal_tail_extension_factor of 1.4 for this chemistry.",
+      "color_signature": "#FFB000",
+      "burn_rate_mps": 0.0182,
+      "luminosity_candela": 24000,
+      "smoke_coefficient": 0.28
+    },
+
+    "titanium_white": {
+      "description": "Fine titanium powder in a dextrin-oxidizer matrix. Produces a sustained brilliant white deflagration distinct from titanium_salute — the finer particle size and lower oxidizer ratio slow the burn to a continuous steady-state glow rather than an instantaneous flash. High luminosity_candela with moderate smoke from the titanium oxide byproduct. Used for white star layers in peony, chrysanthemum, and ring breaks where titanium_salute would produce an undesirably short burn window.",
+      "color_signature": "#F0F0FF",
+      "burn_rate_mps": 0.0148,
+      "luminosity_candela": 72000,
+      "smoke_coefficient": 0.52
+    },
+
+    "standard_green": {
+      "description": "Barium chlorate or barium nitrate composition producing the characteristic spectral green of barium emission at 554 nm. Moderate burn rate and luminosity. The barium emission band is narrow enough that the renderer should not blend color_signature with adjacent hues at peak temperature — unlike strontium or copper emitters, barium green is spectrally stable across the full burn lifetime. Smoke output is moderate; barium compounds produce a light grey-white smoke.",
+      "color_signature": "#00CC44",
+      "burn_rate_mps": 0.0135,
+      "luminosity_candela": 16000,
+      "smoke_coefficient": 0.41
+    }
+
+  }
+}

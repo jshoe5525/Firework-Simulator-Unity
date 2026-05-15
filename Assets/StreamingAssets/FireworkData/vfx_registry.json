@@ -1,0 +1,20 @@
+{
+  "$comment": "Rendering-side asset map. Translates abstract effect_type and modifier_ref strings into concrete vfx_prefab_id strings the engine can resolve to a Unity prefab, an Unreal Niagara system, or a Godot particle scene. This file is consumed exclusively at the rendering layer — no physics or BaseForce computation is permitted to read it. The factory injects prefab IDs into the resolved shell as a post-physics enrichment step so engine integration code receives one shell object containing both the physics inputs and the visual asset references. Unknown keys produce a warning, never an error: physics validation must remain green even if a rendering asset has not been authored yet.",
+
+  "effect_prefabs": {
+    "solid":          "vfx_star_solid_continuous_v1",
+    "strobe":         "vfx_star_strobe_pulsed_v1",
+    "glitter":        "vfx_star_glitter_sparkle_v1",
+    "crackle":        "vfx_star_crackle_microdetonation_v1",
+    "ghost":          "vfx_star_ghost_delayed_v1",
+    "time_rain":      "vfx_star_timerain_delayed_v1",
+    "color-changing": "vfx_star_color_transition_v1"
+  },
+
+  "modifier_prefabs": {
+    "crossette":   "vfx_modifier_crossette_fragment_v1",
+    "leaves":      "vfx_modifier_leaves_emission_v1",
+    "fish":        "vfx_modifier_fish_trajectory_v1",
+    "tourbillion": "vfx_modifier_tourbillion_helix_v1"
+  }
+}

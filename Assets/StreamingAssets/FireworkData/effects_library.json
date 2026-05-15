@@ -1,0 +1,91 @@
+{
+  "$comment": "Dictionary. Maps break_type_ref keys to a spatial_distribution_model and a physics_profile_id. spatial_distribution_model names the mathematical vector-generation algorithm the engine uses to compute per-star ejection directions — it is not a visual hint. physics_profile_id keys into physics_profiles.json for the drag, gravity, and velocity multipliers applied during flight.",
+
+  "effects": {
+
+    "peony_standard": {
+      "spatial_distribution_model": "spherical_uniform",
+      "physics_profile_id": "standard_burst",
+      "description": "Stars ejected via uniform spherical coordinate sampling (azimuth 0–360°, elevation −90° to +90°), producing a geometrically even round bloom."
+    },
+
+    "salute_standard": {
+      "spatial_distribution_model": "spherical_uniform",
+      "physics_profile_id": "sharp_snap",
+      "description": "Same spherical_uniform vector generation as peony but driven through the sharp_snap physics profile for maximum instantaneous velocity and minimal trailing burn."
+    },
+
+    "chrysanthemum_standard": {
+      "spatial_distribution_model": "spherical_trailing",
+      "physics_profile_id": "standard_burst",
+      "description": "Spherical vector generation with an added rearward velocity component along each star's ejection ray, elongating the star's rendered trail into the characteristic chrysanthemum halo."
+    },
+
+    "dahlia_standard": {
+      "spatial_distribution_model": "spherical_uniform",
+      "physics_profile_id": "heavy_burst",
+      "description": "Spherical_uniform vector generation with heavier per-star mass driving more pronounced gravitational arcs, producing the widely-spaced large-petal appearance."
+    },
+
+    "ring_standard": {
+      "spatial_distribution_model": "toroidal_planar",
+      "physics_profile_id": "standard_burst",
+      "description": "Stars confined to a single equatorial plane (elevation clamped to 0° ± ring_tolerance_degrees). Azimuth sampled uniformly 0–360° to produce a visible geometric circle at burst."
+    },
+
+    "willow_standard": {
+      "spatial_distribution_model": "cascade_gravity_dominant",
+      "physics_profile_id": "heavy_drift",
+      "description": "Ejection vectors biased toward the lower hemisphere with low horizontal magnitude. Combined with the heavy_drift physics profile, stars arc steeply downward and hang in long drooping tails."
+    },
+
+    "brocade_standard": {
+      "spatial_distribution_model": "cascade_gravity_dominant",
+      "physics_profile_id": "heavy_drift",
+      "description": "Same cascade_gravity_dominant model as willow but typically driven at higher star density. The heavy_drift profile ensures long downward golden trails."
+    },
+
+    "kamuro_standard": {
+      "spatial_distribution_model": "cascade_vertical_dense",
+      "physics_profile_id": "kamuro_drift",
+      "description": "Ejection vectors clustered tightly around the −Y axis (near-vertical downward). High packing_density in the payload produces the characteristic dense curtain of short falling cascades."
+    },
+
+    "comet_standard": {
+      "spatial_distribution_model": "axial_single",
+      "physics_profile_id": "comet_ascent",
+      "description": "All ejection force applied along a single +Y axis vector. Effectively fires one large star upward on a near-ballistic arc with minimal lateral spread."
+    },
+
+    "palm_standard": {
+      "spatial_distribution_model": "radial_arboreal",
+      "physics_profile_id": "palm_spread",
+      "description": "Stars ejected in branching radial clusters distributed across the upper hemisphere. Each cluster diverges outward from a shared root vector, mimicking the branching geometry of a palm frond."
+    },
+
+    "mine_standard": {
+      "spatial_distribution_model": "conical_upward",
+      "physics_profile_id": "ground_burst",
+      "description": "Stars ejected within a cone defined by cone_half_angle_degrees centered on the +Y axis. Ground-fired; all vectors point upward into a wide fan."
+    },
+
+    "cake_standard": {
+      "spatial_distribution_model": "sequential_axial",
+      "physics_profile_id": "ground_burst",
+      "description": "Each tube in the cake fires a single axial_single burst in timed sequence. The engine iterates tube positions and fires one break per tube per tick according to the inter_shot_delay_ms cadence."
+    },
+
+    "waterfall_standard": {
+      "spatial_distribution_model": "cascade_directional",
+      "physics_profile_id": "heavy_drift",
+      "description": "Ejection vectors distributed within a downward-facing hemisphere with a strong directional bias along a configurable azimuth. Stars cascade in a curtain from a fixed direction rather than symmetrically."
+    },
+
+    "horsetail_standard": {
+      "spatial_distribution_model": "irregular_clustered",
+      "physics_profile_id": "standard_burst",
+      "description": "Stars ejected in irregular directional clusters with no enforced symmetry. Cluster centers are randomly seeded per-burst, producing the asymmetric hanging-tail appearance of a horsetail break."
+    }
+
+  }
+}

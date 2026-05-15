@@ -1,0 +1,88 @@
+{
+  "$comment": "Math engine. Defines global simulation constants and per-effect physics multipliers. Multipliers are final offsets applied after BaseForce is computed. Engine lookup order: (1) compute BaseForce from shell + composition data, (2) apply profile multipliers to derive per-star ejection velocity and in-flight forces.",
+
+  "constants": {
+    "burst_diameter_feet_per_inch_caliber": 45,
+    "burst_radius_meters_per_inch_caliber": 6.858,
+    "description": "The 45-foot-per-inch-caliber rule is the global baseline for burst spread. A 1-inch shell produces a 45-foot (13.716 m) burst diameter; a 3-inch shell targets 135 feet; a 6-inch shell targets 270 feet. The engine uses burst_radius_meters_per_inch_caliber * caliber_inches to set the maximum radial position each star interpolates toward during burst_expansion_time_ms."
+  },
+
+  "base_force_formula": {
+    "expression": "BaseForce = ENGINE_CONSTANT × caliber_inches³ × mass_ratio × composition.energy_density × containment_factor",
+    "terms": {
+      "ENGINE_CONSTANT": "Derived from the 45-ft/inch baseline. Set so that a 1-inch shell with Black Powder (energy_density 1.0), mass_ratio 1.0, and containment_factor 1 produces the minimum star ejection velocity needed to reach the 22.5-ft burst radius.",
+      "caliber_inches³": "Cube Law volumetric scaling. Supports 1.5\"–12\". Doubling caliber increases base force eightfold.",
+      "mass_ratio": "burst_charge.mass_ratio — ratio of charge mass to total star payload mass. Sourced from shell_definitions.json.",
+      "composition.energy_density": "Sourced from compositions.json via burst_charge.composition_ref. Black Powder = 1.0 baseline; H3 = 1.35; Flash Booster = 1.80.",
+      "containment_factor": "burst_charge.containment_factor (integer 1–10). Models shell wall rigidity and pressure build-up before rupture."
+    },
+    "profile_application": "After BaseForce is computed, the engine resolves the shell's break_type_ref → effects_library → physics_profile_id → physics_profiles entry. velocity_multiplier scales each star's initial ejection speed. drag_coefficient_multiplier scales the per-tick air resistance force. gravity_scale_multiplier scales gravitational acceleration each physics tick."
+  },
+
+  "global_environment": {
+    "$comment": "Real-world baseline environmental constants used by every physics calculation in the simulation. These values represent standard ISA sea-level conditions on a calm, dry day and are the reference point against which all profile multipliers are applied. The engine should load this block once at scene initialization and expose it as a global physics context. Overriding individual values at runtime (e.g., setting a wind_vector for a breezy night show, or raising humidity_impact_factor before a rain event) should propagate to all active shell and star physics without requiring a scene reload.",
+
+    "air_density_kg_m3": 1.225,
+    "air_density_description": "International Standard Atmosphere sea-level value (15°C, 101.325 kPa). Used in the drag force term: F_drag = 0.5 * air_density * drag_coefficient * reference_area * velocity². Increase toward 1.340 for cold winter shows; decrease toward 1.100 for high-altitude venues above 1500 m.",
+
+    "gravity_m_s2": 9.807,
+    "gravity_description": "Standard gravitational acceleration (WGS-84 surface average). Applied every physics tick to the y-component of each particle's velocity vector, scaled by the active profile's gravity_scale_multiplier. Reduce slightly (to ~9.760) for high-altitude mountain venues.",
+
+    "wind_velocity_mps": [0.0, 0.0, 0.0],
+    "wind_velocity_description": "Ambient wind velocity in world space as a 3D array [x, y, z] in meters per second. Unity convention: +X right, +Y up, +Z forward. The engine adds this vector to the relative velocity used in drag calculations each tick, producing realistic wind drift on stars and shells during ascent. A value of [3.0, 0.0, 0.0] represents a 3 m/s rightward crosswind — sufficient to visibly drift a 6-inch willow break.",
+
+    "humidity_impact_factor": 1.0,
+    "humidity_description": "Dimensionless coefficient representing atmospheric moisture degradation of pyrotechnic performance. 1.0 = standard dry conditions (0–40% relative humidity), no degradation. The engine multiplies each star's burn_rate_mps by (1.0 / humidity_impact_factor): a value of 1.15 slows burn rate by ~13%, simulating hygroscopic composition softening in humid conditions (70–85% RH). Values above 1.30 should trigger a simulation warning — compositions near saturation may fail to ignite, modeled by the engine as a dud_probability increase of (humidity_impact_factor - 1.30) * 0.60."
+  },
+
+  "profiles": {
+    "standard_burst": {
+      "drag_coefficient_multiplier": 1.0,
+      "gravity_scale_multiplier": 1.0,
+      "velocity_multiplier": 1.0,
+      "description": "Calibrated baseline. No corrections applied. Used for symmetric sphere breaks where the Cube Law + energy_density formula is the sole driver."
+    },
+    "sharp_snap": {
+      "drag_coefficient_multiplier": 0.75,
+      "gravity_scale_multiplier": 1.0,
+      "velocity_multiplier": 1.35,
+      "description": "High instantaneous ejection velocity with low air resistance. Models the sharp brisance of a salute or flash-powder break where peak pressure is very short-lived."
+    },
+    "heavy_burst": {
+      "drag_coefficient_multiplier": 1.2,
+      "gravity_scale_multiplier": 1.15,
+      "velocity_multiplier": 0.9,
+      "description": "Slightly elevated drag and gravity for large-petal breaks like dahlia. Heavier star clusters arc more sharply under gravity."
+    },
+    "heavy_drift": {
+      "drag_coefficient_multiplier": 1.55,
+      "gravity_scale_multiplier": 1.35,
+      "velocity_multiplier": 0.65,
+      "description": "High drag and strong gravity dominance. Stars lose horizontal velocity rapidly and cascade downward in long trailing arcs. Used for willow, brocade, and waterfall."
+    },
+    "kamuro_drift": {
+      "drag_coefficient_multiplier": 1.45,
+      "gravity_scale_multiplier": 1.5,
+      "velocity_multiplier": 0.7,
+      "description": "Maximum gravity dominance. Stars fall almost vertically from the burst origin, creating a dense curtain of short bright cascades."
+    },
+    "comet_ascent": {
+      "drag_coefficient_multiplier": 0.55,
+      "gravity_scale_multiplier": 0.85,
+      "velocity_multiplier": 1.5,
+      "description": "Minimal drag and reduced effective gravity to simulate a single dense star punching upward through air resistance on a near-ballistic arc."
+    },
+    "palm_spread": {
+      "drag_coefficient_multiplier": 1.1,
+      "gravity_scale_multiplier": 0.92,
+      "velocity_multiplier": 1.12,
+      "description": "Slight upward bias and moderate drag for branching palm stars. Stars spread wide before gravity pulls them into drooping arcs."
+    },
+    "ground_burst": {
+      "drag_coefficient_multiplier": 0.88,
+      "gravity_scale_multiplier": 1.1,
+      "velocity_multiplier": 1.2,
+      "description": "Strong upward ejection velocity from ground level with slightly elevated gravity, producing high-arcing fan trajectories for mine and cake effects."
+    }
+  }
+}

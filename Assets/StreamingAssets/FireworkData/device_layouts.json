@@ -1,0 +1,62 @@
+{
+  "$comment": "Multi-tube launcher geometry. A device_layout describes the physical arrangement and firing schedule of a multi-tube ground device (cake, fan, sweep, comb). The factory does NOT consume this file — shells are independent payloads. A higher-level scene composer selects (a) a device_layout_id and (b) one or more resolved shell IDs, then issues one launch event per tube using the tube's directional_vector as the muzzle axis and ignition_delay_ms as the offset from t=0. override_lift_charge_ref, when present, replaces the shell's lift_charge_ref for that tube only — useful for layouts that share a single shell template across tubes calibrated to different lift profiles. directional_vector components are normalized floats in world space (Unity Y-up, +X right, +Z forward).",
+
+  "layouts": {
+
+    "fan_shape_5_shot": {
+      "description": "Five-tube symmetric fan in the XY plane. Tubes are tilted ±30° from vertical in 15° increments. All tubes ignite simultaneously, producing a five-point spread of bursts at the same apogee time.",
+      "tubes": [
+        { "directional_vector": [-0.500, 0.866, 0.0], "ignition_delay_ms": 0 },
+        { "directional_vector": [-0.259, 0.966, 0.0], "ignition_delay_ms": 0 },
+        { "directional_vector": [ 0.000, 1.000, 0.0], "ignition_delay_ms": 0 },
+        { "directional_vector": [ 0.259, 0.966, 0.0], "ignition_delay_ms": 0 },
+        { "directional_vector": [ 0.500, 0.866, 0.0], "ignition_delay_ms": 0 }
+      ]
+    },
+
+    "w_shape_sweep": {
+      "description": "Seven-tube sweep that traces a 'W' across the sky by alternating tube tilts and lift profiles. Outer tubes use the standard small_caliber_mortar (higher apogee, peaks of the W); inner tubes override to ground_mine (lower apogee, valleys of the W). Fires in 90 ms left-to-right sequence.",
+      "tubes": [
+        { "directional_vector": [-0.500, 0.866, 0.0], "ignition_delay_ms":   0 },
+        { "directional_vector": [-0.342, 0.940, 0.0], "ignition_delay_ms":  90, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [-0.174, 0.985, 0.0], "ignition_delay_ms": 180 },
+        { "directional_vector": [ 0.000, 1.000, 0.0], "ignition_delay_ms": 270, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [ 0.174, 0.985, 0.0], "ignition_delay_ms": 360 },
+        { "directional_vector": [ 0.342, 0.940, 0.0], "ignition_delay_ms": 450, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [ 0.500, 0.866, 0.0], "ignition_delay_ms": 540 }
+      ]
+    },
+
+    "straight_25_shot_cake": {
+      "description": "Replacement geometry for the deprecated cake_standard shell template. 25 vertical tubes fired in sequence at 120 ms cadence. Each tube launches its assigned shell straight up via the ground_mine lift profile.",
+      "tubes": [
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms":    0, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms":  120, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms":  240, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms":  360, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms":  480, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms":  600, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms":  720, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms":  840, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms":  960, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 1080, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 1200, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 1320, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 1440, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 1560, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 1680, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 1800, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 1920, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 2040, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 2160, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 2280, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 2400, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 2520, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 2640, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 2760, "override_lift_charge_ref": "ground_mine" },
+        { "directional_vector": [0.0, 1.0, 0.0], "ignition_delay_ms": 2880, "override_lift_charge_ref": "ground_mine" }
+      ]
+    }
+
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "$comment": "Delta dataset registry for the Procedural Shell Factory. Contains three namespaces: (1) color_sets — named arrays of hex colors with per-layer ratio splits, used to populate star_layers at assembly time; (2) caliber_scales — the authoritative Cube Law lookup table for payload mass and casing weight at every supported caliber from 1.5\" to 12\", individual_star_weight_grams and total_payload_weight_grams are guaranteed to divide evenly so star_count = total / individual is always a clean integer; (3) effect_variations — named modifier presets that override a template's default modifier_refs and/or effect_type. The factory reads these by ref key; no string parsing beyond the lookup is required.",
+
+  "color_sets": {
+
+    "white_standard": {
+      "description": "Single-layer pure white. Default placeholder for templates.",
+      "colors": ["#FFFFFF"],
+      "ratios": [100],
+      "default_effect_type": "solid",
+      "multi_color_layer": false,
+      "chemistry_refs": ["titanium_white"]
+    },
+
+    "red_standard": {
+      "description": "Single-layer deep saturated red (strontium emission).",
+      "colors": ["#CC1100"],
+      "ratios": [100],
+      "default_effect_type": "solid",
+      "multi_color_layer": false,
+      "chemistry_refs": ["parlon_red"]
+    },
+
+    "gold_standard": {
+      "description": "Single-layer warm gold (magnalium/charcoal emission).",
+      "colors": ["#FFB800"],
+      "ratios": [100],
+      "default_effect_type": "solid",
+      "multi_color_layer": false,
+      "chemistry_refs": ["magnalium_gold"]
+    },
+
+    "silver_standard": {
+      "description": "Single-layer silver-white (aluminum/titanium emission).",
+      "colors": ["#D8D8D8"],
+      "ratios": [100],
+      "default_effect_type": "solid",
+      "multi_color_layer": false,
+      "chemistry_refs": ["titanium_salute"]
+    },
+
+    "blue_standard": {
+      "description": "Single-layer deep blue (copper chloride emission).",
+      "colors": ["#0066FF"],
+      "ratios": [100],
+      "default_effect_type": "solid",
+      "multi_color_layer": false,
+      "chemistry_refs": ["strontium_blue"]
+    },
+
+    "purple_standard": {
+      "description": "Single-layer violet (mixed strontium + copper emission).",
+      "colors": ["#9900CC"],
+      "ratios": [100],
+      "default_effect_type": "solid",
+      "multi_color_layer": false,
+      "chemistry_refs": ["strontium_blue"]
+    },
+
+    "green_standard": {
+      "description": "Single-layer saturated green (barium emission at 554 nm).",
+      "colors": ["#00CC44"],
+      "ratios": [100],
+      "default_effect_type": "solid",
+      "multi_color_layer": false,
+      "chemistry_refs": ["standard_green"]
+    },
+
+    "patriot": {
+      "description": "Three-layer red/white/blue split (40/30/30). White layer uses strobe effect by default to add visual separation from the solid red and blue.",
+      "colors": ["#FF2200", "#FFFFFF", "#0066FF"],
+      "ratios": [40, 30, 30],
+      "default_effect_type": "solid",
+      "layer_effect_overrides": ["solid", "strobe", "solid"],
+      "multi_color_layer": false,
+      "chemistry_refs": ["parlon_red", "titanium_salute", "strontium_blue"]
+    },
+
+    "sunset": {
+      "description": "Single color-changing layer transitioning from deep red through orange to gold over the full burn lifetime.",
+      "colors": ["#CC1100", "#FF6600", "#FFB800"],
+      "ratios": [100],
+      "default_effect_type": "color-changing",
+      "multi_color_layer": true,
+      "chemistry_refs": ["magnalium_gold"]
+    },
+
+    "aurora": {
+      "description": "Single color-changing layer cycling blue → violet → white over burn lifetime. Produces a cold spectral shimmer.",
+      "colors": ["#0066FF", "#9900CC", "#FFFFFF"],
+      "ratios": [100],
+      "default_effect_type": "color-changing",
+      "multi_color_layer": true,
+      "chemistry_refs": ["strontium_blue"]
+    }
+
+  },
+
+  "caliber_scales": {
+
+    "$comment": "Cube Law payload table. total_payload_weight_grams = (caliber/1.5)^3 × 100 g, rounded to the nearest integer multiple of individual_star_weight_grams so star_count is always a whole number. individual_star_weight ≈ 2.0 × (caliber/1.5)^1.8. shell_casing_weight ≈ 7.05 × caliber^2.5. Extend this table to add new calibers — no factory code changes required.",
+
+    "1.5":  { "individual_star_weight_grams": 2.0,  "total_payload_weight_grams": 100,   "shell_casing_weight_grams": 20   },
+    "2.0":  { "individual_star_weight_grams": 3.0,  "total_payload_weight_grams": 237,   "shell_casing_weight_grams": 40   },
+    "2.5":  { "individual_star_weight_grams": 4.5,  "total_payload_weight_grams": 459,   "shell_casing_weight_grams": 70   },
+    "3.0":  { "individual_star_weight_grams": 6.5,  "total_payload_weight_grams": 806,   "shell_casing_weight_grams": 110  },
+    "3.5":  { "individual_star_weight_grams": 9.0,  "total_payload_weight_grams": 1269,  "shell_casing_weight_grams": 165  },
+    "4.0":  { "individual_star_weight_grams": 12.0, "total_payload_weight_grams": 1896,  "shell_casing_weight_grams": 225  },
+    "4.5":  { "individual_star_weight_grams": 16.0, "total_payload_weight_grams": 2704,  "shell_casing_weight_grams": 305  },
+    "5.0":  { "individual_star_weight_grams": 20.0, "total_payload_weight_grams": 3700,  "shell_casing_weight_grams": 395  },
+    "5.5":  { "individual_star_weight_grams": 27.0, "total_payload_weight_grams": 4941,  "shell_casing_weight_grams": 500  },
+    "6.0":  { "individual_star_weight_grams": 36.0, "total_payload_weight_grams": 6408,  "shell_casing_weight_grams": 620  },
+    "7.0":  { "individual_star_weight_grams": 48.0, "total_payload_weight_grams": 10176, "shell_casing_weight_grams": 915  },
+    "8.0":  { "individual_star_weight_grams": 60.0, "total_payload_weight_grams": 15180, "shell_casing_weight_grams": 1275 },
+    "9.0":  { "individual_star_weight_grams": 75.0, "total_payload_weight_grams": 21600, "shell_casing_weight_grams": 1700 },
+    "10.0": { "individual_star_weight_grams": 90.0, "total_payload_weight_grams": 29610, "shell_casing_weight_grams": 2230 },
+    "12.0": { "individual_star_weight_grams": 125.0,"total_payload_weight_grams": 51250, "shell_casing_weight_grams": 3515 }
+
+  },
+
+  "effect_variations": {
+
+    "$comment": "Named modifier presets. The factory applies these on top of the merged template+variation before validation. 'effect_type' overrides the effect_type applied to all star_layers. 'modifier_refs' replaces (not appends to) the merged modifier_refs list.",
+
+    "strobe_heavy": {
+      "description": "Forces all star layers to strobe effect type. No trajectory or fragmentation modifiers.",
+      "effect_type": "strobe",
+      "modifier_refs": []
+    },
+
+    "crackle_finish": {
+      "description": "Forces all star layers to crackle (dragon egg) effect type. Produces rapid micro-detonations throughout the burn lifetime.",
+      "effect_type": "crackle",
+      "modifier_refs": []
+    },
+
+    "crossette_burst": {
+      "description": "Each ejected star splits into four sub-projectiles at split_delay_ms (see behavior_modifiers.json). Compatible with any solid or strobe star layer.",
+      "modifier_refs": ["crossette"]
+    },
+
+    "leaves_cascade": {
+      "description": "Stars shed fluttering glitter trails throughout their burn lifetime. Best combined with willow or chrysanthemum break types for a layered cascade effect.",
+      "modifier_refs": ["leaves"]
+    },
+
+    "tourbillion_spin": {
+      "description": "Stars corkscrew along their ejection axis. Visually dominant — avoid combining with crossette_burst.",
+      "modifier_refs": ["tourbillion"]
+    },
+
+    "fish_dart": {
+      "description": "Stars follow an erratic darting trajectory. Typically applied to comet-type breaks where the single large star's chaotic motion is visible.",
+      "modifier_refs": ["fish"]
+    },
+
+    "ghost_dim": {
+      "description": "Forces all star layers to ghost effect type. Very low luminosity — intended for subtle background fill layers within multi-layer compositions.",
+      "effect_type": "ghost",
+      "modifier_refs": []
+    }
+
+  }
+}

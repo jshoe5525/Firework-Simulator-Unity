@@ -1,0 +1,51 @@
+{
+  "$comment": "Registry of post-ejection star behavior modifiers. Each entry is referenced by key from shell_definitions.json modifier_refs arrays. The engine reads 'category' to determine the execution stage at which the modifier is applied, then reads 'parameters' for the numeric inputs to that stage's algorithm. All modifier keys are stable identifiers — shells reference them by key, so renaming a key is a breaking change.",
+
+  "modifiers": {
+
+    "crossette": {
+      "category": "fragmentation",
+      "description": "At split_delay_ms after the star is ejected from the shell, the star detonates and spawns fragment_count sub-projectiles. Each fragment is ejected at fragmentation_force_newtons along vectors spaced evenly around the parent's velocity axis by fragment_divergence_angle_degrees. Fragments inherit the parent star's color_sequence and effect_type but have their own independent ballistic trajectory from the split point onward.",
+      "parameters": {
+        "fragment_count": 4,
+        "split_delay_ms": 650,
+        "fragmentation_force_newtons": 10.5,
+        "fragment_divergence_angle_degrees": 72
+      }
+    },
+
+    "leaves": {
+      "category": "emission",
+      "description": "Beginning at emission_start_delay_ms after ejection, the star continuously sheds trail_count_per_star glittering spark sub-particles over emission_duration_ms. Each shed spark separates from the parent at separation_velocity_mps in a random lateral direction, then undergoes a sinusoidal flutter defined by flutter_frequency_hz and flutter_amplitude_meters as it falls under gravity. Produces a soft, fluttering curtain effect beneath the primary burst.",
+      "parameters": {
+        "trail_count_per_star": 10,
+        "separation_velocity_mps": 3.2,
+        "flutter_frequency_hz": 4.5,
+        "flutter_amplitude_meters": 0.55,
+        "emission_start_delay_ms": 0,
+        "emission_duration_ms": 800
+      }
+    },
+
+    "fish": {
+      "category": "trajectory",
+      "description": "Applied continuously from ejection until burn_duration_seconds expires. At direction_change_frequency_hz intervals, the engine applies a lateral impulse of lateral_deviation_force_newtons in a pseudo-random direction perpendicular to the current velocity vector. randomness_factor (0.0–1.0) controls the variance of the interval and force magnitude — values near 1.0 produce chaotic darting; values near 0.0 produce a regular zigzag. The result is the characteristic erratic swimming motion of a fish star.",
+      "parameters": {
+        "direction_change_frequency_hz": 6.0,
+        "lateral_deviation_force_newtons": 8.0,
+        "randomness_factor": 0.82
+      }
+    },
+
+    "tourbillion": {
+      "category": "trajectory",
+      "description": "Applied continuously from ejection. The star is constrained to a helical path defined by corkscrew_radius_meters around its primary ejection axis. rotation_rate_rpm governs how fast it spins around that axis. axis_wobble_degrees introduces a slow precession of the helix axis itself, producing the characteristic tumbling corkscrew appearance. The helical motion is layered on top of normal ballistic gravity and drag, so the corkscrew also arcs and falls naturally.",
+      "parameters": {
+        "rotation_rate_rpm": 380,
+        "corkscrew_radius_meters": 1.2,
+        "axis_wobble_degrees": 10
+      }
+    }
+
+  }
+}

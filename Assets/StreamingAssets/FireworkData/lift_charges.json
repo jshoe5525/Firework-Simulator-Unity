@@ -1,0 +1,31 @@
+{
+  "$comment": "Launch physics profiles for mortar tubes and ground devices. The engine reads this file during the lift phase, before burst physics begin. Lookup: shell_definitions.lift_charge_ref → this file. The engine applies expansion_force_newtons as an instantaneous impulse against the shell's total projectile mass (shell_casing_weight_grams + payload_parameters.total_payload_weight_grams + derived charge mass) to compute muzzle acceleration over the tube bore length. muzzle_velocity_mps is the target exit velocity the profile is calibrated to achieve — the engine uses it as a cap and as a validation target for the impulse calculation. lift_composition_ref keys into compositions.json for energy_density and burn_rate_mps, which scale the raw expansion_force. After the shell exits the tube, normal ballistic simulation (drag + gravity from physics_profiles global_environment) takes over until apogee or timed fuse fires.",
+
+  "lift_profiles": {
+
+    "small_caliber_mortar": {
+      "description": "Standard consumer and light professional mortar tube for shells 1.5\"–3\". Short tube bore produces a fast, snappy lift impulse. Black Powder lift charge provides consistent, predictable muzzle velocity across the small caliber range.",
+      "muzzle_velocity_mps": 52.0,
+      "lift_composition_ref": "black_powder",
+      "lift_mass_grams": 45.0,
+      "expansion_force_newtons": 1250.0
+    },
+
+    "heavy_professional_mortar": {
+      "description": "Heavy-duty professional mortar tube for shells 3.5\"–6\". Longer bore and higher-energy H3 lift composition deliver the sustained impulse needed to drive a large-caliber shell to display altitude. The higher expansion_force reflects the greater total projectile mass of large shells.",
+      "muzzle_velocity_mps": 76.0,
+      "lift_composition_ref": "h3",
+      "lift_mass_grams": 115.0,
+      "expansion_force_newtons": 5600.0
+    },
+
+    "ground_mine": {
+      "description": "Ground-level mine and cake tube profile. Not designed to achieve altitude — the low muzzle_velocity_mps reflects that the goal is lateral spread and low-altitude star ejection rather than height. The engine should bypass apogee detection for this profile and trigger the break immediately at exit or after a fixed short_fuse_ms delay.",
+      "muzzle_velocity_mps": 38.0,
+      "lift_composition_ref": "black_powder",
+      "lift_mass_grams": 25.0,
+      "expansion_force_newtons": 620.0
+    }
+
+  }
+}
